@@ -4,6 +4,7 @@ import Select from '../Select';
 import { api } from '../../services/api';
 import { listarCategorias } from '../../services/categoria.service';
 import type { Categoria } from '../../types/categoria';
+import { formatarInputMoeda, parseMoedaInput } from '../../utils/formatters';
 import {
   FormContainer,
   FormTitle,
@@ -78,13 +79,25 @@ export default function MovimentacaoForm() {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
+  const handleValorChange = (rawValue: string) => {
+    setFormData((prev) => ({ ...prev, valor: formatarInputMoeda(rawValue) }));
+  };
+
   const submitAction = async () => {
     setLoading(true);
     setSuccess(false);
     setError('');
 
+    const valorNumerico = parseMoedaInput(formData.valor);
+
     if (!formData.nome || !formData.valor || !formData.data) {
       setError('Por favor, preencha todos os campos.');
+      setLoading(false);
+      return;
+    }
+
+    if (valorNumerico <= 0) {
+      setError('O valor deve ser maior que zero.');
       setLoading(false);
       return;
     }
@@ -98,7 +111,7 @@ export default function MovimentacaoForm() {
     try {
       await api.post('/api/movimentacoes', {
         nome: formData.nome,
-        valor: Math.abs(parseFloat(formData.valor)),
+        valor: Math.abs(valorNumerico),
         data: new Date(formData.data).toISOString(),
         tipo: formData.tipo,
         metodoPagamento: formData.metodoPagamento,
@@ -154,12 +167,11 @@ export default function MovimentacaoForm() {
       <DynamicFieldsRow>
         <Input
           label="Valor (R$)"
-          type="number"
-          step="0.01"
-          min="0.01"
+          type="text"
+          inputMode="numeric"
           placeholder="0,00"
           value={formData.valor}
-          onChange={(e) => handleChange('valor', e.target.value)}
+          onChange={(e) => handleValorChange(e.target.value)}
           required
         />
         {formData.isParcela && (

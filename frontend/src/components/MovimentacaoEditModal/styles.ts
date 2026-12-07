@@ -119,6 +119,17 @@ export const FormInput = styled.input`
     border-color: #2563eb;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
   }
+
+  &:disabled {
+    background-color: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+  }
+`;
+
+export const FieldHint = styled.span`
+  font-size: 0.75rem;
+  color: #64748b;
 `;
 
 export const FormSelect = styled.select`

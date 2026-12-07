@@ -15,7 +15,11 @@
 - Q: Como o sistema deve tratar a alteração de data ao editar uma parcela específica de um parcelamento? (FR-013) → A: Deslocar as datas de todas as parcelas seguintes pelo mesmo intervalo de dias da alteração (mantendo o espaçamento relativo da série temporal).
 - Q: A alteração da quantidade de parcelas de um grupo já cadastrado deve ser permitida no modal de edição? (FR-014) → A: Não permitir alterar a quantidade de parcelas na edição (a quantidade é imutável após a criação; caso precise alterar o número de parcelas, o usuário deve excluir o grupo e recadastrar).
 
-## User Scenarios & Testing *(mandatory)*
+### Session 2026-12-03
+
+- Q: Como deve funcionar a edição de data em movimentações parceladas e a exibição por data no Dashboard e na tela de Movimentações? → A: A data não pode ser alterada quando a movimentação for uma parcela (substituindo a regra anterior de deslocamento de datas). Na tela de Movimentações, a listagem exibe todas as movimentações (inclusive futuras) ordenadas pela data informada pelo usuário (`data` decrescente). No Dashboard, o gráfico "Montante dos Últimos 6 Meses" considera a data informada pelo usuário até o fim do mês atual (em UTC), e "Últimas Movimentações" ordena por `createdAt` decrescente.
+
+## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Cadastro de Movimentação Parcelada no Formulário Principal (Priority: P1)
 
@@ -63,7 +67,7 @@ Como um usuário que precisa corrigir dados de uma compra ou receita parcelada, 
 1. **Given** um grupo de parcelas cadastradas, **When** o usuário edita a descrição base (nome) de uma das parcelas, **Then** todas as parcelas do grupo devem ter seus nomes atualizados, mantendo seus respectivos indicadores ordinais de parcela (ex: de "Notebook (1/10)" para "Macbook (1/10)").
 2. **Given** um grupo de parcelas, **When** o usuário altera a categoria, tipo (entrada/saída) ou método de pagamento em uma parcela, **Then** todas as parcelas do mesmo parcelamento devem passar a refletir a nova categoria, tipo e método de pagamento.
 3. **Given** um grupo de parcelas, **When** o usuário edita o valor de uma parcela individual no modal de edição, **Then** o novo valor de parcela é atualizado em todas as parcelas do mesmo parcelamento.
-4. **Given** que o usuário altera a data de uma parcela específica no modal de edição, **When** o formulário é salvo com sucesso, **Then** a data daquela parcela é atualizada e as datas de todas as parcelas subsequentes da mesma série são deslocadas pelo mesmo intervalo de dias da alteração, preservando o espaçamento relativo da série temporal.
+4. **Given** o modal de edição de uma movimentação pertencente a um parcelamento aberto, **When** o usuário visualiza o campo Data, **Then** o campo Data deve estar desabilitado e o sistema deve impedir qualquer alteração de data na parcela.
 5. **Given** o modal de edição de uma movimentação pertencente a um parcelamento aberto, **When** o usuário visualiza as opções do modal, **Then** a quantidade de parcelas e a numeração ordinal são tratadas como fixas/informativas, impedindo a alteração do número total de parcelas do grupo.
 
 ---
@@ -92,7 +96,7 @@ Como um usuário que acessa a aplicação tanto em computadores quanto em smartp
 - **Desmarcação do checkbox durante preenchimento**: Se o usuário marcar o checkbox, selecionar 12x e depois desmarcar o checkbox antes de submeter, o formulário deve salvar apenas 1 movimentação única com o valor total digitado, descartando a seleção de parcelamento.
 - **Exclusão concorrente ou falha de rede**: Caso ocorra instabilidade de rede durante a exclusão em lote de parcelas vinculadas, a operação deve ser atômica (tudo ou nada), impedindo que o sistema fique com parcelas parcialmente deletadas.
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
@@ -110,15 +114,16 @@ Como um usuário que acessa a aplicação tanto em computadores quanto em smartp
 - **FR-012**: O sistema DEVE propagar a exclusão de qualquer parcela para todas as demais parcelas pertencentes ao mesmo grupo de parcelamento, mediante confirmação explícita do usuário em modal.
 - **FR-013**: O sistema DEVE propagar alterações em campos compartilhados (como nome base, categoria, tipo e método de pagamento) realizadas em qualquer parcela para todas as demais parcelas do mesmo grupo de parcelamento.
 - **FR-014**: O sistema DEVE atualizar o valor de todas as parcelas vinculadas caso o usuário edite o valor de parcela no formulário de edição de uma movimentação pertencente a um parcelamento.
-- **FR-015**: Ao alterar a data de uma parcela específica em uma edição, o sistema DEVE atualizar a data da parcela editada e deslocar as datas de todas as parcelas subsequentes do mesmo parcelamento pelo mesmo intervalo de dias da modificação, mantendo o espaçamento relativo da série.
+- **FR-015**: A data de uma movimentação parcelada NÃO DEVE ser alterada durante a edição. O campo de data deve permanecer desabilitado na interface e o backend deve rejeitar tentativas de alteração de data em parcelas.
 - **FR-016**: A quantidade de parcelas de um parcelamento DEVE ser imutável após a criação inicial. O formulário de edição NÃO DEVE permitir alterar a quantidade de parcelas (para alterar a quantidade de parcelas, o usuário deve excluir o grupo e efetuar um novo cadastro).
+- **FR-017**: A listagem padrão da tela de Movimentações DEVE exibir todas as movimentações até a última data cadastrada, ordenadas pela data informada pelo usuário (`data` decrescente). No Dashboard, o gráfico "Montante dos Últimos 6 Meses" DEVE agrupar pela data informada pelo usuário em UTC até o fim do mês atual, e "Últimas Movimentações" DEVE ordenar por data de registro (`createdAt` decrescente).
 
 ### Key Entities
 
 - **Movimentacao**: Registro financeiro individual do usuário (valor, data, tipo, método de pagamento, categoria, usuário).
 - **Agrupamento de Parcelamento (ParcelamentoGroup)**: Vínculo que conecta as movimentações de uma mesma série parcelada. Define o identificador único do parcelamento, a quantidade total de parcelas (ex: 12), o número sequencial da parcela (ex: 1, 2, ..., 12) e o valor total original do parcelamento.
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 

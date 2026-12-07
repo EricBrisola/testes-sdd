@@ -110,7 +110,7 @@ Cria uma movimentação tradicional ou uma série de 2 a 24 parcelas geradas em 
 
 ### `PUT /api/movimentacoes/:id`
 
-Atualiza os dados de uma movimentação. Caso a movimentação seja parte de um parcelamento (`isParcela === true`), sincroniza os dados compartilhados com todas as parcelas do mesmo `parcelamentoId` e desloca as datas posteriores sob uma transação atômica.
+Atualiza os dados de uma movimentação. Caso a movimentação seja parte de um parcelamento (`isParcela === true`), sincroniza os dados compartilhados com todas as parcelas do mesmo `parcelamentoId` sob uma transação atômica. A alteração de `data` é bloqueada em movimentações parceladas (retornando HTTP 400 caso enviada com valor diferente).
 
 #### Request Body
 
@@ -118,7 +118,6 @@ Atualiza os dados de uma movimentação. Caso a movimentação seja parte de um 
 {
   "nome": "Macbook Pro",
   "valor": 1200.0,
-  "data": "2026-11-15T00:00:00.000Z",
   "tipo": "SAIDA",
   "metodoPagamento": "CARTAO",
   "categoriaId": "b18b4e15-8854-47be-b27a-8fef2d005ea2"
@@ -172,4 +171,4 @@ Exclui a movimentação especificada. Se ela pertencer a um parcelamento, exclui
 
 ### `GET /api/movimentacoes`
 
-Retorna a lista paginada de movimentações já com as propriedades `isParcela`, `parcelamentoId`, `numeroParcela` e `totalParcelas` em cada item.
+Retorna a lista paginada de movimentações ordenada por `data` decrescente (com `createdAt` decrescente como desempate), exibindo todas as movimentações (incluindo parcelas futuras) quando nenhum filtro de data é informado, já com as propriedades `isParcela`, `parcelamentoId`, `numeroParcela` e `totalParcelas` em cada item.

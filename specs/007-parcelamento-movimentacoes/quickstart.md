@@ -54,15 +54,15 @@ Acesse a aplicação no navegador em `http://localhost:5173`.
 
 ---
 
-### Cenário 3: Edição Sincronizada e Deslocamento Temporal
+### Cenário 3: Edição Sincronizada e Bloqueio de Data
 
 1. Na listagem de movimentações, clique no botão de **Editar** na Parcela 2 (`Curso de Especialização (2/3)`).
-2. Altere o **Nome** para `Pós-Graduação` e altere a **Data** de `12/12/2026` para `15/12/2026` (+3 dias de acréscimo).
-3. Salve a edição.
+2. Verifique que o campo **Data** está desabilitado com o aviso de que não pode ser alterado em parcelas.
+3. Altere o **Nome** para `Pós-Graduação` e salve a edição.
 4. **Resultado esperado**:
-   - Parcela 1 (`1/3`): Nome atualizado para `Pós-Graduação (1/3)`, data permanece `12/11/2026` (não afetada).
-   - Parcela 2 (`2/3`): Nome atualizado para `Pós-Graduação (2/3)`, data torna-se `15/12/2026`.
-   - Parcela 3 (`3/3`): Nome atualizado para `Pós-Graduação (3/3)`, data desloca-se automaticamente em +3 dias para `15/01/2027`.
+   - Parcela 1 (`1/3`): Nome atualizado para `Pós-Graduação (1/3)`, data original preservada.
+   - Parcela 2 (`2/3`): Nome atualizado para `Pós-Graduação (2/3)`, data original preservada.
+   - Parcela 3 (`3/3`): Nome atualizado para `Pós-Graduação (3/3)`, data original preservada.
 
 ---
 

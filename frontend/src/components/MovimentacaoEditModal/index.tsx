@@ -22,7 +22,8 @@ import {
   ModalFooter,
   CancelBtn,
   SaveBtn,
-  InstallmentNotice
+  InstallmentNotice,
+  FieldHint
 } from './styles';
 
 export interface MovimentacaoEditModalProps {
@@ -114,7 +115,7 @@ export default function MovimentacaoEditModal({
       await onSave(movimentacao.id, {
         nome: nomeFormatado,
         valor: numValor,
-        data,
+        ...(movimentacao.isParcela ? {} : { data }),
         tipo,
         metodoPagamento,
         categoriaId
@@ -160,7 +161,7 @@ export default function MovimentacaoEditModal({
                 <line x1="12" y1="8" x2="12.01" y2="8" />
               </svg>
               <span>
-                <strong>Movimentação Parcelada ({movimentacao.numeroParcela}/{movimentacao.totalParcelas}):</strong> Alterações em campos comuns serão sincronizadas para todas as parcelas, e alterar a data deslocará proporcionalmente as parcelas seguintes. A quantidade de parcelas é fixa.
+                <strong>Movimentação Parcelada ({movimentacao.numeroParcela}/{movimentacao.totalParcelas}):</strong> Alterações em campos comuns serão sincronizadas para todas as parcelas. A data e a quantidade de parcelas não podem ser alteradas.
               </span>
             </InstallmentNotice>
           )}
@@ -197,8 +198,17 @@ export default function MovimentacaoEditModal({
                 type="date"
                 value={data}
                 onChange={(e) => setData(e.target.value)}
+                disabled={Boolean(movimentacao.isParcela)}
+                title={
+                  movimentacao.isParcela
+                    ? 'A data não pode ser alterada em movimentações parceladas'
+                    : undefined
+                }
                 required
               />
+              {movimentacao.isParcela && (
+                <FieldHint>A data não pode ser alterada em parcelas.</FieldHint>
+              )}
             </FormGroup>
           </FormRow>
 
