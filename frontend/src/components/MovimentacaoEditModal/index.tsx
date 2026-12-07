@@ -21,7 +21,9 @@ import {
   FormRow,
   ModalFooter,
   CancelBtn,
-  SaveBtn
+  SaveBtn,
+  InstallmentNotice,
+  FieldHint
 } from './styles';
 
 export interface MovimentacaoEditModalProps {
@@ -63,7 +65,10 @@ export default function MovimentacaoEditModal({
 
   useEffect(() => {
     if (movimentacao) {
-      setNome(movimentacao.nome);
+      const nomeBase = movimentacao.isParcela
+        ? movimentacao.nome.replace(/\s*\(\d+\/\d+\)$/, '').trim()
+        : movimentacao.nome;
+      setNome(nomeBase);
       setValor(movimentacao.valor);
       // Extrair formato YYYY-MM-DD
       const dataStr = typeof movimentacao.data === 'string'
@@ -110,7 +115,7 @@ export default function MovimentacaoEditModal({
       await onSave(movimentacao.id, {
         nome: nomeFormatado,
         valor: numValor,
-        data,
+        ...(movimentacao.isParcela ? {} : { data }),
         tipo,
         metodoPagamento,
         categoriaId
@@ -148,6 +153,19 @@ export default function MovimentacaoEditModal({
             </div>
           )}
 
+          {movimentacao.isParcela && (
+            <InstallmentNotice>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+              <span>
+                <strong>Movimentação Parcelada ({movimentacao.numeroParcela}/{movimentacao.totalParcelas}):</strong> Alterações em campos comuns serão sincronizadas para todas as parcelas. A data e a quantidade de parcelas não podem ser alteradas.
+              </span>
+            </InstallmentNotice>
+          )}
+
           <FormGroup>
             <FormLabel htmlFor="edit-nome">Nome da Movimentação</FormLabel>
             <FormInput
@@ -180,8 +198,17 @@ export default function MovimentacaoEditModal({
                 type="date"
                 value={data}
                 onChange={(e) => setData(e.target.value)}
+                disabled={Boolean(movimentacao.isParcela)}
+                title={
+                  movimentacao.isParcela
+                    ? 'A data não pode ser alterada em movimentações parceladas'
+                    : undefined
+                }
                 required
               />
+              {movimentacao.isParcela && (
+                <FieldHint>A data não pode ser alterada em parcelas.</FieldHint>
+              )}
             </FormGroup>
           </FormRow>
 

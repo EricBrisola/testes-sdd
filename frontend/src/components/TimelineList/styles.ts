@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const TimelineCard = styled.div`
   background: #ffffff;
@@ -70,13 +70,15 @@ export const ItemLeftSection = styled.div`
   min-width: 0;
 `;
 
-export const NodeDot = styled.div<{ $tipo: 'ENTRADA' | 'SAIDA' }>`
+export const NodeDot = styled.div<{ $tipo: "ENTRADA" | "SAIDA" }>`
   width: 10px;
   height: 10px;
   border-radius: 50%;
   flex-shrink: 0;
-  background-color: ${({ $tipo }) => ($tipo === 'ENTRADA' ? '#16a34a' : '#dc2626')};
-  box-shadow: 0 0 0 3px ${({ $tipo }) => ($tipo === 'ENTRADA' ? '#dcfce7' : '#fee2e2')};
+  background-color: ${({ $tipo }) =>
+    $tipo === "ENTRADA" ? "#16a34a" : "#dc2626"};
+  box-shadow: 0 0 0 3px
+    ${({ $tipo }) => ($tipo === "ENTRADA" ? "#dcfce7" : "#fee2e2")};
 `;
 
 export const ItemInfo = styled.div`
@@ -93,6 +95,7 @@ export const ItemName = styled.span`
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-transform: capitalize;
 `;
 
 export const ItemMethodBadge = styled.span`
@@ -106,10 +109,10 @@ export const ItemMethodBadge = styled.span`
   width: fit-content;
 `;
 
-export const ItemValue = styled.span<{ $tipo: 'ENTRADA' | 'SAIDA' }>`
+export const ItemValue = styled.span<{ $tipo: "ENTRADA" | "SAIDA" }>`
   font-size: 0.95rem;
   font-weight: 700;
-  color: ${({ $tipo }) => ($tipo === 'ENTRADA' ? '#16a34a' : '#dc2626')};
+  color: ${({ $tipo }) => ($tipo === "ENTRADA" ? "#16a34a" : "#dc2626")};
   white-space: nowrap;
   margin-left: 0.75rem;
 `;
@@ -125,4 +128,3 @@ export const EmptyState = styled.div`
   font-weight: 500;
   text-align: center;
 `;
-

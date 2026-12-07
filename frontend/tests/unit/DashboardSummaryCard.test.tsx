@@ -12,8 +12,8 @@ describe('DashboardSummaryCard Component', () => {
 
     render(<DashboardSummaryCard resumo={resumo} />);
 
-    expect(screen.getByText('Total de Entradas')).toBeInTheDocument();
-    expect(screen.getByText('Total de Saídas')).toBeInTheDocument();
+    expect(screen.getByText('Total de Receitas')).toBeInTheDocument();
+    expect(screen.getByText('Total de Despesas')).toBeInTheDocument();
     expect(screen.getByText('Saldo Acumulado')).toBeInTheDocument();
 
     expect(screen.getByText('Superávit')).toBeInTheDocument();

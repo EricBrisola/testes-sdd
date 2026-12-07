@@ -78,6 +78,19 @@ export const ModalForm = styled.form`
   gap: 1.15rem;
 `;
 
+export const InstallmentNotice = styled.div`
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.825rem;
+  color: #1e40af;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
 export const FormGroup = styled.div`
   display: flex;
   flex-direction: column;
@@ -106,6 +119,17 @@ export const FormInput = styled.input`
     border-color: #2563eb;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
   }
+
+  &:disabled {
+    background-color: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+  }
+`;
+
+export const FieldHint = styled.span`
+  font-size: 0.75rem;
+  color: #64748b;
 `;
 
 export const FormSelect = styled.select`
